@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Movie Poster</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#050505;
+    overflow:hidden;
+}
+
+/* Background Animation */
+body::before{
+    content:"";
+    position:absolute;
+    width:250%;
+    height:250%;
+    background:
+    radial-gradient(circle,#ff000033 2px,transparent 2px),
+    radial-gradient(circle,#0066ff33 2px,transparent 2px);
+    background-size:70px 70px;
+    animation:move 20s linear infinite;
+    z-index:-2;
+}
+
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(-150px,-150px);}
+}
+
+.poster{
+    width:380px;
+    height:600px;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    background:url("spiderman.jpg") center/cover no-repeat;
+    box-shadow:0 0 40px rgba(255,0,0,.5);
+    transition:.5s;
+}
+
+.poster:hover{
+    transform:scale(1.04);
+    box-shadow:0 0 60px red;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.15));
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:30px;
+}
+
+.marvel{
+    color:white;
+    border:1px solid white;
+    width:max-content;
+    padding:5px 10px;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.title{
+    font-size:55px;
+    color:#ff1a1a;
+    font-weight:bold;
+    text-shadow:0 0 10px red;
+}
+
+.subtitle{
+    color:#00bfff;
+    font-size:24px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.desc{
+    color:#ddd;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+button{
+    padding:13px 28px;
+    border:none;
+    border-radius:40px;
+    background:#e50914;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    width:180px;
+}
+
+button:hover{
+    background:white;
+    color:#e50914;
+    transform:translateY(-3px);
+}
+
+.rating{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:#111;
+    color:gold;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:18px;
+}
+
+.year{
+    position:absolute;
+    top:20px;
+    left:20px;
+    color:white;
+    font-weight:bold;
+    background:#0008;
+    padding:8px 14px;
+    border-radius:30px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="poster">
+
+<div class="year">2021</div>
+
+<div class="rating">⭐ 8.2</div>
+
+<div class="overlay">
+
+<div class="marvel">MARVEL STUDIOS</div>
+
+<div class="title">SPIDER-MAN</div>
+
+<div class="subtitle">NO WAY HOME</div>
+
+<p class="desc">
+For the first time in Spider-Man's cinematic history, our friendly
+neighborhood hero is unmasked. When a magical spell goes wrong,
+villains from other universes begin to appear, forcing Peter Parker
+to discover what it truly means to be Spider-Man.
+</p>
+
+<button id="btn">▶ Watch Trailer</button>
+
+</div>
+
+</div>
+
+<script>
+document.getElementById("btn").onclick=function(){
+window.open(
+"https://www.youtube.com/results?search_query=Spider-Man+No+Way+Home+Official+Trailer",
+"_blank"
+);
+}
+</script>
+
+</body>
+</html>
